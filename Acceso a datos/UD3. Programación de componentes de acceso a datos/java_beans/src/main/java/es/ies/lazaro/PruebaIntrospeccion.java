@@ -13,5 +13,7 @@ public class PruebaIntrospeccion {
         for (PropertyDescriptor pd : info.getPropertyDescriptors()) {
             System.out.println(pd.getName() + "-> " + pd.getPropertyType().getSimpleName());
         }
+
+        
     }
 }
