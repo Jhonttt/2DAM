@@ -7,18 +7,20 @@ public class Cliente extends Thread {
   private String nombre;
   private double cantidad;
   private double total = 0;
+  private int descanso;
 
-  public Cliente(Cuenta cuenta, String nombre, double cantidad) {
+  public Cliente(Cuenta cuenta, String nombre, double cantidad, int descanso) {
     this.cuenta = cuenta;
     this.nombre = nombre;
     this.cantidad = cantidad;
+    this.descanso = descanso;
   }
 
   @Override
   public void run() {
     try {
       while (true) {
-        sleep(50);
+        sleep(descanso);
         if (!cuenta.retirarSaldo(nombre, cantidad)) {
           break;
         }
