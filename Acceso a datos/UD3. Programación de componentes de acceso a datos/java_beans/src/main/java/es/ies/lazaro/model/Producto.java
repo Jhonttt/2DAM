@@ -18,7 +18,11 @@ public class Producto implements Serializable { // Regla 2
   private String[] categorias = new String[0]; // propiedad indexada
 
   private int stock;
+  private double pvp;
+  private transient boolean modificado; // no se guarda
+
   private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+  private final VetoableChangeSupport vcs = new VetoableChangeSupport(this);
 
   public Producto() {
   } // Regla 1
@@ -53,28 +57,6 @@ public class Producto implements Serializable { // Regla 2
     this.stockMinimo = stockMinimo;
   }
 
-  // Ligada
-  public int getStock() {
-    return stock;
-  }
-
-  public void setStock(int nuevoStock) {
-    int anterior = this.stock; // 1.- guardo el antiguo
-    this.stock = nuevoStock; // 2.- cambio
-    pcs.firePropertyChange("stock", anterior, nuevoStock); // 3.- aviso
-  }
-
-  public void addPropertyChangeListener(PropertyChangeListener listener) {
-    pcs.addPropertyChangeListener(listener);
-  }
-
-  public void removePropertyChangeListener(PropertyChangeListener listener) {
-    pcs.removePropertyChangeListener(listener);
-  }
-
-  private double pvp;
-  private final VetoableChangeSupport vcs = new VetoableChangeSupport(this);
-
   // Propiedad indexada: cuatro métodos con el MISMO nombreH
   public String[] getCategorias() {
     return categorias;
@@ -92,10 +74,24 @@ public class Producto implements Serializable { // Regla 2
     categorias[i] = valor;
   }
 
-  @Override
-  public String toString() {
-    return "Producto [id=" + id + ", descripcion=" + descripcion + ", categorias=" + Arrays.toString(categorias)
-        + ", stock=" + stock + ", pvp=" + pvp + "]";
+  // Ligada
+  public int getStock() {
+    return stock;
+  }
+
+  public void setStock(int nuevoStock) {
+    int anterior = this.stock; // 1.- guardo el antiguo
+    this.stock = nuevoStock; // 2.- cambio
+    pcs.firePropertyChange("stock", anterior, nuevoStock); // 3.- aviso
+    this.modificado = true;
+  }
+
+  public void addPropertyChangeListener(PropertyChangeListener listener) {
+    pcs.addPropertyChangeListener(listener);
+  }
+
+  public void removePropertyChangeListener(PropertyChangeListener listener) {
+    pcs.removePropertyChangeListener(listener);
   }
 
   public double getPvp() {
@@ -106,6 +102,7 @@ public class Producto implements Serializable { // Regla 2
     double anterior = this.pvp;
     vcs.fireVetoableChange("pvp", anterior, nuevoPvp); // 1.- Pregunto (puede lanzar excepción)
     this.pvp = nuevoPvp; // 2.- Solo si nadie lo ha vetado
+    this.modificado = true;
   }
 
   public void addVetoableChangeListener(VetoableChangeListener listener) {
@@ -113,5 +110,15 @@ public class Producto implements Serializable { // Regla 2
   }
   public void removeVetoableChangeListener(VetoableChangeListener listener) {
     vcs.removeVetoableChangeListener(listener);
+  }
+
+  public boolean isModificado() {
+    return modificado;
+  }
+
+  @Override
+  public String toString() {
+    return "Producto [id=" + id + ", descripcion=" + descripcion + ", categorias=" + Arrays.toString(categorias)
+        + ", stock=" + stock + ", pvp=" + pvp + "]";
   }
 }
