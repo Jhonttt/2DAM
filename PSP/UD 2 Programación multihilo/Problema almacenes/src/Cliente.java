@@ -1,10 +1,12 @@
 import utils.Colors;
 
 public class Cliente extends Thread {
-  private Producto producto;
+  private Cuenta producto;
+  private int id;
 
-  public Cliente(Producto producto) {
+  public Cliente(Cuenta producto, int id) {
     this.producto = producto;
+    this.id = id;
   }
 
   @Override
@@ -16,13 +18,13 @@ public class Cliente extends Thread {
         try {
           if (producto.getCantidad() > 0) {
             producto.setCantidad(producto.getCantidad() - 1);
-            System.out.println(
-                Colors.GREEN + "Se ha cogido un producto " + Colors.BLUE + "| Disponibles: "
-                    + producto.getCantidad());
+            System.out.printf("%s%-3d%s %-29s%s| Disponibles: %-3d%n",
+                Colors.YELLOW, id, Colors.GREEN, "ha cogido un producto", Colors.BLUE,
+                producto.getCantidad());
           } else {
-            System.out.println(
-                Colors.PURPLE + "No hay productos disponibles " + Colors.BLUE + "| Disponibles: "
-                    + producto.getCantidad());
+            System.out.printf("%s%-3d%s %-29s%s| Disponibles: %-3d%n",
+                Colors.YELLOW, id, Colors.PURPLE, "no hay productos disponibles", Colors.GRAY,
+                producto.getCantidad());
           }
         } finally {
           producto.salir();
@@ -37,6 +39,6 @@ public class Cliente extends Thread {
       }
     }
     if (!entro)
-      System.out.println(Colors.RED + "No entró");
+      System.out.printf("%s%-3d%s no entró%n", Colors.YELLOW, id, Colors.RED);
   }
 }

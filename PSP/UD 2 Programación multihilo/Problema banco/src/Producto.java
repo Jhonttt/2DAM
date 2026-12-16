@@ -17,8 +17,16 @@ public class Producto {
     ocupado = true;
     return true;
   }
-
+  
   public synchronized void salir() {
     ocupado = false;
+  }
+  
+  public synchronized boolean ingresarOperacion() {
+    if (ocupado) {
+      return false;
+    }
+    ocupado = true;
+    return true;
   }
 }
