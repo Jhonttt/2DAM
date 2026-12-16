@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "GestionFlotaJDBC (Java 25)",
+      "mainClass": "es.ies.lazaro.GestionFlotaJDBC",
+      "vmArgs": "-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8",
+      "javaExec": "C:/Program Files/Eclipse Adoptium/jdk-25.0.4.101-hotspot/bin/java.exe"
+    }
+  ]
+}
