@@ -7,7 +7,6 @@ import java.sql.SQLException;
 import io.github.cdimascio.dotenv.Dotenv;
 
 public final class ConnectionDB {
-
   private static final Dotenv ENV = Dotenv.configure().ignoreIfMissing().load();
 
   private ConnectionDB() {}

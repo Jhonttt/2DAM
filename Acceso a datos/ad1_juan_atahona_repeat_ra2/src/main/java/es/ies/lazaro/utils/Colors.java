@@ -21,5 +21,4 @@ public final class Colors {
 
   private Colors() {
   }
-
 }
